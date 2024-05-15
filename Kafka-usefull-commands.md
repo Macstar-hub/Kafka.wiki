@@ -52,30 +52,55 @@
 ```bash 
 ./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
 ```
-#### 6-5: for more [help](https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli)
+#### 6-5: for more [Help](https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli)
 
 ### 7- kafka-mirror-maker2: 
 #### 7-1: in same cluster after stop kafka mirror maker: 
-```bash kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+```bash 
+kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
 ```
-#### 7-2: in before any start export: export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/etc/kafka/connect-log4j.properties"
-#### 7-3: for delete all heathbeat topic topic: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
-#### 7-4: for replace all topic name with new topic name: sed -i 's/kafka2/kafka_test2/g' mm2.properties
-#### 7-5: for mirror maker start: connect-mirror-maker mm2.properties
+#### 7-2: in before any start export: 
+```bash
+export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/etc/kafka/connect-log4j.properties"
+```
+#### 7-3: for delete all heathbeat topic 
+topic:
+```bash
+kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+```
+#### 7-4: for replace all topic name with new topic name: 
+```bash
+sed -i 's/kafka2/kafka_test2/g' mm2.properties
+```
+#### 7-5: for mirror maker start: 
+```bash
+connect-mirror-maker mm2.properties
+```
 
-8: for remaning messages:
+#### 8: for remaning messages:
+```bash 
 ./kafka-run-class.sh kafka.admin.ConsumerGroupCommand \
     --group sample-topic-group \
     --bootstrap-server kafka:9092 \
     --describe
+```
+#### 8-1: where is LAG is remmaning message on this topic 
 
-8-1: where is LAG is remmaning message on this topic 
+#### 9: how to add retention time: 
 
-9: how to add retention time: ./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name sample-topic --add-config retention.ms=432000000
-9-1: ./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name sample-topic  --delete-config retention.ms
+```bash 
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name sample-topic --add-config retention.ms=432000000
+```
+#### 9-1: For delete Or reset retenation time: 
+```bash 
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name sample-topic  --delete-config retention.ms
+```
 
-10: how to see retition time specific kafka topics
-10-1: ./kafka-topics.sh --bootstrap-server kafka1:9092 --describe sample-topic 
+#### 10: how to see retition time specific kafka topics:
+
+```bash 
+./kafka-topics.sh --bootstrap-server kafka1:9092 --describe sample-topic 
+```
 
 11: for delete consumer group id fromn specific topic: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --delete-offsets --group sample-topic -group  --topic sample-topic 
 12: for reset offset excute command: https://gist.github.com/marwei/cd40657c481f94ebe273ecc16601674b
