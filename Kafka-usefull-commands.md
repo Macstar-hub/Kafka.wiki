@@ -13,10 +13,15 @@
 ```
 
 ### 3- List all groups:
-#### ./kafka-consumer-groups.sh --all-groups --list --bootstrap-server kafka-broker:9092
+```bash
+ ./kafka-consumer-groups.sh --all-groups --list --bootstrap-server kafka-broker:9092
+```
 ### 4- for delete consumer group : 
 #### 4-1: before all disconnect all consumer from consumer group. 
-#### 4-2: for reset offsets: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9091 --topic <sample-topic> --group <sample-topic-consumer-group> --execute --reset-offsets  --to-earliest
+#### 4-2: for reset offsets: 
+```bash
+./kafka-consumer-groups.sh --bootstrap-server kafka1:9091 --topic <sample-topic> --group <sample-topic-consumer-group> --execute --reset-offsets  --to-earliest
+```
 #### 4-3: for delete consumer group: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --group <sample-topic-consumer-group> --delete
 
 ### 6- for change replication factor in the fly please act as below: 
