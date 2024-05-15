@@ -1,4 +1,6 @@
-### 0- for create new partion and topic: #### ./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic <sample-topic> --replication-factor 3 --partitions 3
+### 0- for create new partion and topic: 
+#### ./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic <sample-topic> --replication-factor 3 --partitions 3
+
 ### 1- add partion kafka:  
 #### ./bin/kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic  <sample-topic> --partitions 6
 2- describe group: ./kafka-consumer-groups.sh --describe --bootstrap-server kafka-broker:9092 --group <sample-topic>
