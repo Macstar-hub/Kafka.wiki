@@ -52,7 +52,7 @@
 ```bash 
 ./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
 ```
-#### 6-5: for more [help] (https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli)
+#### 6-5: for more [help](https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli)
 
 ### 7- kafka-mirror-maker2: 
 #### 7-1: in same cluster after stop kafka mirror maker: 
