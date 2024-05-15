@@ -41,8 +41,6 @@ for create new partion and topic: ./kafka-topics.sh --bootstrap-server localhost
     --bootstrap-server kafka:9092 \
     --describe
 
-GROUP              TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                         HOST            CLIENT-ID
-sms-db-topic-group sms-db-topic    4          387630          501600          113970          consumer-sms-db-topic-group-10-383135e5-a29c-4b7b-afc6-6ccbde78545c /172.29.153.77  consumer-sms-db-topic-group-10
 8-1: where is LAG is remmaning message on this topic 
 
 9: how to add retention time: ./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name sample-topic --add-config retention.ms=432000000
