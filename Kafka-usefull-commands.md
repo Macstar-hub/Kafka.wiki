@@ -44,12 +44,20 @@
  ]
 }
 ```
-#### 6-3: run command: ./kafka-reassign-partitions.sh --bootstrap-server localhost:9092 --reassignment-json-file increase-replication-factor.json --execute
-#### 6-4: for check: ./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
-#### 6-5: for more help: https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli 
+#### 6-3: run command: 
+```bash 
+./kafka-reassign-partitions.sh --bootstrap-server localhost:9092 --reassignment-json-file increase-replication-factor.json --execute
+```
+#### 6-4: for check: 
+```bash 
+./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
+```
+#### 6-5: for more [help] (https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli)
 
 ### 7- kafka-mirror-maker2: 
-#### 7-1: in same cluster after stop kafka mirror maker: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+#### 7-1: in same cluster after stop kafka mirror maker: 
+```bash kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+```
 #### 7-2: in before any start export: export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/etc/kafka/connect-log4j.properties"
 #### 7-3: for delete all heathbeat topic topic: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
 #### 7-4: for replace all topic name with new topic name: sed -i 's/kafka2/kafka_test2/g' mm2.properties
