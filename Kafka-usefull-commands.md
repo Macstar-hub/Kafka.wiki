@@ -1,20 +1,28 @@
 ### 0- For create new partion and topic: 
-#### ./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic <sample-topic> --replication-factor 3 --partitions 3
+```bash 
+./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic <sample-topic> --replication-factor 3 --partitions 3
+```
 
 ### 1- Add partion kafka:  
-#### ./bin/kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic  <sample-topic> --partitions 6
+``` bash
+./bin/kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic  <sample-topic> --partitions 6
+```
 ### 2- Describe group: 
-#### ./kafka-consumer-groups.sh --describe --bootstrap-server kafka-broker:9092 --group <sample-topic>
+```bash
+./kafka-consumer-groups.sh --describe --bootstrap-server kafka-broker:9092 --group <sample-topic>
+```
 
 ### 3- List all groups:
 #### ./kafka-consumer-groups.sh --all-groups --list --bootstrap-server kafka-broker:9092
-4- for delete consumer group : 
-4-1: before all disconnect all consumer from consumer group. 
-4-2: for reset offsets: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9091 --topic <sample-topic> --group <sample-topic-consumer-group> --execute --reset-offsets  --to-earliest
-4-3: for delete consumer group: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --group <sample-topic-consumer-group> --delete
-6- for change replication factor in the fly please act as below: 
-6-1: create json file as below with name increase-replication-factor.json:
-6-2: 
+### 4- for delete consumer group : 
+#### 4-1: before all disconnect all consumer from consumer group. 
+#### 4-2: for reset offsets: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9091 --topic <sample-topic> --group <sample-topic-consumer-group> --execute --reset-offsets  --to-earliest
+#### 4-3: for delete consumer group: ./kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --group <sample-topic-consumer-group> --delete
+
+### 6- for change replication factor in the fly please act as below: 
+#### 6-1: create json file as below with name increase-replication-factor.json:
+#### 6-2: 
+```json
 {
  "version":1,
  "partitions":[
@@ -30,16 +38,17 @@
       {"topic":"sample-topic","partition":9,"replicas":[1,2,3]}
  ]
 }
-6-3: run command: ./kafka-reassign-partitions.sh --bootstrap-server localhost:9092 --reassignment-json-file increase-replication-factor.json --execute
-6-4: for check: ./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
-6-5: for more help: https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli 
+```
+#### 6-3: run command: ./kafka-reassign-partitions.sh --bootstrap-server localhost:9092 --reassignment-json-file increase-replication-factor.json --execute
+#### 6-4: for check: ./kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic  <sample-topic>
+#### 6-5: for more help: https://stackoverflow.com/questions/64523258/reduce-topic-replication-factor-with-kafka-manager-or-kafka-cli 
 
-7- kafka-mirror-maker2: 
-7-1: in same cluster after stop kafka mirror maker: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
-7-2: in before any start export: export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/etc/kafka/connect-log4j.properties"
-7-3: for delete all heathbeat topic topic: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
-7-4: for replace all topic name with new topic name: sed -i 's/kafka2/kafka_test2/g' mm2.properties
-7-5: for mirror maker start: connect-mirror-maker mm2.properties
+### 7- kafka-mirror-maker2: 
+#### 7-1: in same cluster after stop kafka mirror maker: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+#### 7-2: in before any start export: export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/etc/kafka/connect-log4j.properties"
+#### 7-3: for delete all heathbeat topic topic: kafka-topics --bootstrap-server kafka1:9092 --delete --topic 'kafka1.*.heartbeats'
+#### 7-4: for replace all topic name with new topic name: sed -i 's/kafka2/kafka_test2/g' mm2.properties
+#### 7-5: for mirror maker start: connect-mirror-maker mm2.properties
 
 8: for remaning messages:
 ./kafka-run-class.sh kafka.admin.ConsumerGroupCommand \
