@@ -1,12 +1,12 @@
-### 0- for create new partion and topic: 
+### 0- For create new partion and topic: 
 #### ./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic <sample-topic> --replication-factor 3 --partitions 3
 
-### 1- add partion kafka:  
+### 1- Add partion kafka:  
 #### ./bin/kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic  <sample-topic> --partitions 6
-### 2- describe group: 
+### 2- Describe group: 
 #### ./kafka-consumer-groups.sh --describe --bootstrap-server kafka-broker:9092 --group <sample-topic>
 
-### 3- list all groups:
+### 3- List all groups:
 #### ./kafka-consumer-groups.sh --all-groups --list --bootstrap-server kafka-broker:9092
 4- for delete consumer group : 
 4-1: before all disconnect all consumer from consumer group. 
