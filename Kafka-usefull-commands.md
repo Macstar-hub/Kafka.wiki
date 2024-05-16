@@ -107,6 +107,8 @@ connect-mirror-maker mm2.properties
 ./kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --delete-offsets --group sample-topic -group  --topic sample-topic
 ```
 #### 12: for reset offset excute [command](https://gist.github.com/marwei/cd40657c481f94ebe273ecc16601674b)
-#### 13: for show all config in topic: ```bash
+#### 13: for show all config in topic: 
+
+```bash
 ./kafka-configs.sh --bootstrap-server kafka1:9092 --entity-type topics --entity-name sample-topic --describe --all
 ```
