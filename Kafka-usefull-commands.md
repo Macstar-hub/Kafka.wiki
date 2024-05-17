@@ -139,7 +139,7 @@ export JMX_PORT=1616
 vim /delete-partition-event.dir/json-creator.sh
 ```
 #### 16-1-1: set partition number and topic name
-####16-2: if used strimzi 
+#### 16-2: if used strimzi 
 ```bash
 kubectl cp topic-test.json -c kafka kafka/kafka-cluster-green-kafka-8:/tmp
 ```
@@ -147,25 +147,37 @@ kubectl cp topic-test.json -c kafka kafka/kafka-cluster-green-kafka-8:/tmp
 ```bash
 ./kafka-delete-records.sh --bootstrap-server localhost:9092 --offset-json-file /tmp/topic-test.json
 ```
-17: for change broker level config:
-### https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html
+#### 17: for change broker level [config](https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html)
 
-for add config:
-./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --add-config log.cleaner.delete.retention.ms=3600000
-for describe:
+### 17-1: for add config:
+```bash
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --add-config 
+log.cleaner.delete.retention.ms=3600000
+```
+#### 17-2: for describe:
+```bash
 ./kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type brokers --entity-name 8
-for delete:
-./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --delete-config log.cleaner.delete.retention.hour
+```
+#### 17-3: for delete:
+```bash
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --delete-config 
+log.cleaner.delete.retention.hour
+```
+### 18: How To Get All topic level config: 
+```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name <sample-topic>  --all
+```
 
-18: How To Get All topic level config: /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --all
+#### 19: For change topic level segmention byte: 
+```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config segment.bytes=300000000
+```
+#### 20: For Define Log Size with specific topic:
+```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config retention.bytes=90000000
+```
 
-19: For change topic level segmention byte: /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --add-config segment.bytes=300000000
-
-20: For Define Log Size with specific topic:
-/opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --add-config retention.bytes=90000000
-20-1: please note that if in retention policy longer rtaintion is valid for example if we have 1000 ms retenain.ms and 100000 retain.bytes and if in 1000ms just 5000 bytes write in active segment so kafka wait untill 100000 bytes to fill in active segment and if segment.bytes also set to 100000 bytes.
-20-2: for example we have expected from kafka to delete all old record longer 90 MB with below example config:
-20-2-1: segment.bytes: 300000000 ### Active segment rolle out to old segment in 300 MB Size,
-20-2-2: retention.byte: 90000000 ### If old segment in bigger than  90MB must be cleanup.policy
-20-2-3: log.retention.check.interval.ms=300000 ### Execute retaintion thread in every 30 s
-20-2-4: cleanup.policy=delete    ### Clean up policy must set to delete after retaintion policy meet.
+### 20-1: Note
+* if in retention policy longer rtaintion is valid for example if we have 1000 ms retenain.ms and 100000 retain.bytes and if in 1000ms just 5000 bytes write in active segment so kafka wait untill 100000 bytes to fill in active segment and if segment.bytes also set to 100000 bytes.
+** for example we have expected from kafka to delete all old record longer 90 MB with below example config:
+*** segment.bytes: 300000000 ### Active segment rolle out to old segment in 300 MB Size,
+*** retention.byte: 90000000 ### If old segment in bigger than  90MB must be cleanup.policy
+*** log.retention.check.interval.ms=300000 ### Execute retaintion thread in every 30 s
+*** cleanup.policy=delete    ### Clean up policy must set to delete after retaintion policy meet.
