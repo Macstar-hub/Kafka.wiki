@@ -112,3 +112,60 @@ connect-mirror-maker mm2.properties
 ```bash
 ./kafka-configs.sh --bootstrap-server kafka1:9092 --entity-type topics --entity-name sample-topic --describe --all
 ```
+
+#### 14: for enable JMX port in kafka:
+#### 14-1: Edit 
+```bash
+bin/kafka-run-class.sh and set KAFKA_JMX_OPTS variable
+```
+#### 14-1-1: 
+```bash
+KAFKA_JMX_OPTS="-Dcom.sun.management.jmxremote=true -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Djava.rmi.server.hostname=localhost -Djava.net.preferIPv4Stack=true"
+```
+#### 14-2: Update bin/kafka-server-start.sh add the below line
+#### 14-2-1: 
+```bash
+export JMX_PORT=1616
+```
+#### 15: Log size dir: 
+```bash 
+/bin/kafka-log-dirs.sh --describe --bootstrap-server <KafakBrokerHost>:<KafakBrokerPort> --topic-list <YourTopic>
+```
+#### 15-1: for check all kafka log dir size please exec above command.
+
+#### 16: for delete all event partition from spcefic topic exec as below :
+#### 16-1: create json file with: 
+``` bash 
+vim /delete-partition-event.dir/json-creator.sh
+```
+#### 16-1-1: set partition number and topic name
+####16-2: if used strimzi 
+```bash
+kubectl cp topic-test.json -c kafka kafka/kafka-cluster-green-kafka-8:/tmp
+```
+#### 16-3: 
+```bash
+./kafka-delete-records.sh --bootstrap-server localhost:9092 --offset-json-file /tmp/topic-test.json
+```
+17: for change broker level config:
+### https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html
+
+for add config:
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --add-config log.cleaner.delete.retention.ms=3600000
+for describe:
+./kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type brokers --entity-name 8
+for delete:
+./kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type brokers --entity-name 8 --delete-config log.cleaner.delete.retention.hour
+
+18: How To Get All topic level config: /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --all
+
+19: For change topic level segmention byte: /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --add-config segment.bytes=300000000
+
+20: For Define Log Size with specific topic:
+/opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name onlineTraceMatcher.StatusLocationJsonTopic  --add-config retention.bytes=90000000
+20-1: please note that if in retention policy longer rtaintion is valid for example if we have 1000 ms retenain.ms and 100000 retain.bytes and if in 1000ms just 5000 bytes write in active segment so kafka wait untill 100000 bytes to fill in active segment and if segment.bytes also set to 100000 bytes.
+20-2: for example we have expected from kafka to delete all old record longer 90 MB with below example config:
+20-2-1: segment.bytes: 300000000 ### Active segment rolle out to old segment in 300 MB Size,
+20-2-2: retention.byte: 90000000 ### If old segment in bigger than  90MB must be cleanup.policy
+20-2-3: log.retention.check.interval.ms=300000 ### Execute retaintion thread in every 30 s
+20-2-4: cleanup.policy=delete    ### Clean up policy must set to delete after retaintion policy meet.
