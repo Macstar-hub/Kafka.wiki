@@ -164,20 +164,23 @@ log.cleaner.delete.retention.ms=3600000
 log.cleaner.delete.retention.hour
 ```
 ### 18: How To Get All topic level config: 
-```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name <sample-topic>  --all
+```bash 
+/opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name <sample-topic>  --all
 ```
 
 #### 19: For change topic level segmention byte: 
-```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config segment.bytes=300000000
+```bash 
+/opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config segment.bytes=300000000
 ```
 #### 20: For Define Log Size with specific topic:
-```bash /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config retention.bytes=90000000
+```bash 
+/opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config retention.bytes=90000000
 ```
 
 ### 20-1: Note
 * if in retention policy longer rtaintion is valid for example if we have 1000 ms retenain.ms and 100000 retain.bytes and if in 1000ms just 5000 bytes write in active segment so kafka wait untill 100000 bytes to fill in active segment and if segment.bytes also set to 100000 bytes.
-** for example we have expected from kafka to delete all old record longer 90 MB with below example config:
-*** segment.bytes: 300000000 ### Active segment rolle out to old segment in 300 MB Size,
-*** retention.byte: 90000000 ### If old segment in bigger than  90MB must be cleanup.policy
-*** log.retention.check.interval.ms=300000 ### Execute retaintion thread in every 30 s
-*** cleanup.policy=delete    ### Clean up policy must set to delete after retaintion policy meet.
+  ** for example we have expected from kafka to delete all old record longer 90 MB with below example config:
+     *** segment.bytes: 300000000 -> Active segment rolle out to old segment in 300 MB Size,
+     *** retention.byte: 90000000 -> If old segment in bigger than  90MB must be cleanup.policy
+     *** log.retention.check.interval.ms=300000 ->  Execute retaintion thread in every 30 s
+     *** cleanup.policy=delete                  -> Clean up policy must set to delete after retaintion policy meet.
