@@ -168,6 +168,11 @@ log.cleaner.delete.retention.hour
 /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name <sample-topic>  --all
 ```
 
+### 18: How To Find Witch Topic Exist On Broker: 
+```bash 
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic <sample-topic-name> | awk '{print $6}' | sort -n | uniq
+```
+
 #### 19: For change topic level segmention byte: 
 ```bash 
 /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 --alter --entity-type topics --entity-name <sample-topic>  --add-config segment.bytes=300000000
